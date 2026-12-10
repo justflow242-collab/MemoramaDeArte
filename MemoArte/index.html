@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorama del arte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MemoArte, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M24 5c10.5 0 19 8.5 19 19S34.5 43 24 43 5 34.5 5 24 13.5 5 24 5Z" fill="currentColor"/>
+            <path d="M14 31c4-8 8-12 14-12 5 0 7 3 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="17" cy="17" r="3" fill="#f8ca62"/>
+          </svg>
+        </span>
+        <span>Memo<span>Arte</span></span>
+      </a>
+
+      <div class="game-stats" aria-label="Estadísticas del juego">
+        <div class="stat">
+          <span class="stat-label">Movimientos</span>
+          <strong id="moves">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Parejas</span>
+          <strong><span id="pairs">0</span>/6</strong>
+        </div>
+        <button class="icon-button" id="resetButton" type="button" aria-label="Reiniciar juego" title="Reiniciar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Memorama educativo</p>
+      <h1>Descubre las formas del arte</h1>
+      <p>Relaciona cada clasificación con su manifestación y un ejemplo representativo.</p>
+    </section>
+
+    <section class="game-board" id="gameBoard" aria-label="Tablero de memorama"></section>
+
+    <section class="legend" aria-label="Clasificaciones del arte">
+      <div class="legend-item"><span class="dot coral"></span> Artes visuales</div>
+      <div class="legend-item"><span class="dot gold"></span> Artes escénicas</div>
+      <div class="legend-item"><span class="dot blue"></span> Artes musicales</div>
+      <div class="legend-item"><span class="dot green"></span> Artes literarias</div>
+      <div class="legend-item"><span class="dot purple"></span> Artes audiovisuales</div>
+      <div class="legend-item"><span class="dot pink"></span> Artes culinarias</div>
+    </section>
+  </main>
+
+  <div class="win-modal" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-art" aria-hidden="true">✦</div>
+      <p class="eyebrow">¡Memorama completado!</p>
+      <h2 id="winTitle">Has encontrado todas las parejas</h2>
+      <p id="winSummary"></p>
+      <button class="primary-button" id="playAgainButton" type="button">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
